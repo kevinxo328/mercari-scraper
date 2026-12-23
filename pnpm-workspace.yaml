@@ -3,18 +3,18 @@ packages:
   - 'packages/*'
 
 catalog:
-  react: ^19.2.0
-  react-dom: ^19.2.0
-  '@types/react': ^19.2.2
-  '@types/react-dom': ^19.2.1
+  react: ^19.3.1
+  react-dom: ^19.3.1
+  '@types/react': ^19.3.4
+  '@types/react-dom': ^19.3.0
 
 overrides:
   next: ^16.2.3
   esbuild: ^0.25.0
-  srvx: ^0.11.13
+  srvx: ^1.0.11
   '@hono/node-server': ^1.19.13
   postcss: ^8.5.10
   defu: ^6.1.5
   picomatch: ^4.0.4
   drizzle-orm: ^0.45.2
-  h3: ^2.0.1-rc.18
+  h3: ^2.1.2
