@@ -4,8 +4,8 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   ColumnDef,
   flexRender,
-  getCoreRowModel,
-  useReactTable
+  tableFeatures,
+  useTable
 } from '@tanstack/react-table';
 import {
   ArrowDown,
@@ -60,6 +60,7 @@ const SORTABLE_COLUMNS: {
 
 const SKELETON_ROW_COUNT = 5;
 const UNDO_DURATION_MS = 5000;
+const keywordTableFeatures = tableFeatures({});
 
 const formatDate = (date: Date | string) => {
   const value = new Date(date);
@@ -260,7 +261,9 @@ export default function KeywordTable() {
   const rangeStart = total === 0 ? 0 : (page - 1) * pageSize + 1;
   const rangeEnd = Math.min(page * pageSize, total);
 
-  const columns = useMemo<ColumnDef<ScraperKeyword>[]>(
+  const columns = useMemo<
+    ColumnDef<typeof keywordTableFeatures, ScraperKeyword>[]
+  >(
     () => [
       {
         accessorKey: 'keyword',
@@ -417,10 +420,10 @@ export default function KeywordTable() {
     [sortField, sortOrder, pinMutation, handleEdit, handleDelete]
   );
 
-  const table = useReactTable({
+  const table = useTable({
+    features: keywordTableFeatures,
     data: displayedKeywords,
-    columns,
-    getCoreRowModel: getCoreRowModel()
+    columns
   });
 
   return (
@@ -732,7 +735,7 @@ export default function KeywordTable() {
               ) : table.getRowModel().rows.length > 0 ? (
                 table.getRowModel().rows.map((row) => (
                   <TableRow key={row.id}>
-                    {row.getVisibleCells().map((cell) => {
+                    {row.getAllCells().map((cell) => {
                       const meta = cell.column.columnDef.meta as
                         | { className?: string }
                         | undefined;
