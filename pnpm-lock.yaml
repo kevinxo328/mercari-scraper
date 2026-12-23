@@ -158,9 +158,6 @@ importers:
       '@trpc/client':
         specifier: ^11.37.2
         version: 11.37.2(@trpc/server@11.37.2(@types/ws@8.18.2)(typescript@7.1.2))(typescript@7.1.2)
-      '@trpc/react-query':
-        specifier: ^11.37.2
-        version: 11.37.2(@tanstack/react-query@5.108.9(@types/react@19.3.4)(react@19.3.1))(@trpc/client@11.37.2(@trpc/server@11.37.2(@types/ws@8.18.2)(typescript@7.1.2))(typescript@7.1.2))(@trpc/server@11.37.2(@types/ws@8.18.2)(typescript@7.1.2))(react@19.3.1)(typescript@7.1.2)
       '@trpc/server':
         specifier: ^11.37.2
         version: 11.37.2(@types/ws@8.18.2)(typescript@7.1.2)
@@ -2909,16 +2906,6 @@ packages:
     resolution: {integrity: sha512-OjypqhC9UFWAKAkZ0uLHNlnNti7bsClL0rJJb6YAz6igwLY1hWFhCxA81Cf/YIpLjy7L1MlpuwtW164UDxhrnA==}
     peerDependencies:
       '@trpc/server': 11.37.2
-      typescript: '>=5.7.2'
-
-  '@trpc/react-query@11.37.2':
-    resolution: {integrity: sha512-Zfxp3fHN6xgbfKavPXN7wPnpT8sEbBUZaHpTCshlWp9Bu4vkUysOOMXtpMnMnfn/FDVhdgl3RL9oTPZ6JyWrCQ==}
-    deprecated: '@trpc/react-query only gets bug fixes and will be removed in the next major version of tRPC. Use @trpc/tanstack-react-query instead: https://trpc.io/docs/client/tanstack-react-query/migrating'
-    peerDependencies:
-      '@tanstack/react-query': ^5.80.3
-      '@trpc/client': 11.37.2
-      '@trpc/server': 11.37.2
-      react: '>=18.2.0'
       typescript: '>=5.7.2'
 
   '@trpc/server@11.37.2':
@@ -8705,14 +8692,6 @@ snapshots:
   '@trpc/client@11.37.2(@trpc/server@11.37.2(@types/ws@8.18.2)(typescript@7.1.2))(typescript@7.1.2)':
     dependencies:
       '@trpc/server': 11.37.2(@types/ws@8.18.2)(typescript@7.1.2)
-      typescript: 7.1.2
-
-  '@trpc/react-query@11.37.2(@tanstack/react-query@5.108.9(@types/react@19.3.4)(react@19.3.1))(@trpc/client@11.37.2(@trpc/server@11.37.2(@types/ws@8.18.2)(typescript@7.1.2))(typescript@7.1.2))(@trpc/server@11.37.2(@types/ws@8.18.2)(typescript@7.1.2))(react@19.3.1)(typescript@7.1.2)':
-    dependencies:
-      '@tanstack/react-query': 5.108.9(@types/react@19.3.4)(react@19.3.1)
-      '@trpc/client': 11.37.2(@trpc/server@11.37.2(@types/ws@8.18.2)(typescript@7.1.2))(typescript@7.1.2)
-      '@trpc/server': 11.37.2(@types/ws@8.18.2)(typescript@7.1.2)
-      react: 19.3.1
       typescript: 7.1.2
 
   '@trpc/server@11.37.2(@types/ws@8.18.2)(typescript@7.1.2)':
