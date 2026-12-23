@@ -150,8 +150,8 @@ importers:
         specifier: ^1.170.1
         version: 1.170.1(@types/react@19.3.4)(esbuild@0.25.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.5.1)(rollup@4.71.1)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.25.12)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))
       '@tanstack/react-table':
-        specifier: ^8.21.3
-        version: 8.21.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: ^9.3.7
+        version: 9.3.7(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@tanstack/react-virtual':
         specifier: ^3.15.4
         version: 3.15.4(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -2753,12 +2753,11 @@ packages:
       '@types/react':
         optional: true
 
-  '@tanstack/react-table@8.21.3':
-    resolution: {integrity: sha512-5nNMTSETP4ykGegmVkhjcS8tTLW6Vl4axfEGQN3v0zdHYbK4UfoqfPChclTrJ4EoK9QynqAu9oUf8VEmrpZ5Ww==}
-    engines: {node: '>=12'}
+  '@tanstack/react-table@9.3.7':
+    resolution: {integrity: sha512-x9LUOPHPDDa7wj7xy+0NxCjOM2/UvwFokgiQhtdQjjd1LgG7mUl6XWAHP+RIWmAs9S/fAtHTkO60RlF55UrpnQ==}
+    engines: {node: '>=20'}
     peerDependencies:
-      react: '>=16.8'
-      react-dom: '>=16.8'
+      react: '>=18'
 
   '@tanstack/react-virtual@3.15.4':
     resolution: {integrity: sha512-8rUSxvSzWmIAHYgPx+7aQ1TKOSdHw3WfqU71Z385vBo+z8doMopmnTSqIvLw4oHIJ5Cb1R5U82f7Q1TqoikXjQ==}
@@ -2852,9 +2851,9 @@ packages:
   '@tanstack/store@0.11.3':
     resolution: {integrity: sha512-/Mt3h2Qe67HmRMc5SJ+8jM2Fp7O4fBbwOlS0ujUvx34KgAvkvdLSHrJatv0PJG5fbvlDsACTawMMY4ptCpVI8w==}
 
-  '@tanstack/table-core@8.21.3':
-    resolution: {integrity: sha512-ldZXEhOBb8Is7xLs01fR3YEc3DERiz5silj8tnGkFZytt1abEvl/GhUmCE0PMLaMPTa3Jk4HbKmRlHmu+gCftg==}
-    engines: {node: '>=12'}
+  '@tanstack/table-core@9.3.7':
+    resolution: {integrity: sha512-0D9ii8HNe+Age0UbklhwG3AJfim+vXwuwljfa+UNfuNHG0nKFeVCahryRTKkLgBp5K5/gbhLkgz2nOE6uD1TEA==}
+    engines: {node: '>=20'}
 
   '@tanstack/virtual-core@3.22.2':
     resolution: {integrity: sha512-z/4l0ofpCPSTQPOlKp7BEzCr0ojvKwjJ1RYadtgILUqhTM15hsRPJ5nCKCWRiphZzqT9tBJjBD+Ol81FgK+PCg==}
@@ -8491,11 +8490,14 @@ snapshots:
     optionalDependencies:
       '@types/react': 19.3.4
 
-  '@tanstack/react-table@8.21.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@tanstack/react-table@9.3.7(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@tanstack/table-core': 8.21.3
+      '@tanstack/react-store': 0.11.4(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@tanstack/table-core': 9.3.7
       react: 19.3.1
-      react-dom: 19.3.1(react@19.3.1)
+    transitivePeerDependencies:
+      - '@types/react'
+      - react-dom
 
   '@tanstack/react-virtual@3.15.4(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
@@ -8639,7 +8641,9 @@ snapshots:
 
   '@tanstack/store@0.11.3': {}
 
-  '@tanstack/table-core@8.21.3': {}
+  '@tanstack/table-core@9.3.7':
+    dependencies:
+      '@tanstack/store': 0.11.3
 
   '@tanstack/virtual-core@3.22.2': {}
 
